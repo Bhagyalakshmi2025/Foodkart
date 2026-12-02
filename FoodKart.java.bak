@@ -1,0 +1,137 @@
+import java.util.Scanner;
+
+public class FoodKart {
+    static double price;
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) throws Exception {
+        long ph = 9876543210L;
+
+        System.out.println("Hotel");
+        System.out.println("--------------------------------------------");
+        System.out.println("1.Madras\n2.CraveSpot\n3.RoyalFeast\n4.FoodNest\n5.FoodFusion");
+
+        System.out.println("\t\t\tSelect your hotel:");
+        int hotel = sc.nextInt();
+
+        if (hotel < 1 || hotel > 5) {
+            System.out.println("Invalid hotel selection");
+            return;
+        }
+
+        Thread.sleep(1000);
+
+        switch (hotel) {
+
+            case 1 -> {
+                System.out.println("1.Mutton Biryani\n2.Chicken Biryani\n3.Fried Rice\n4.Chicken Curry");
+                int dish = sc.nextInt();
+
+                switch (dish) {
+                    case 1 -> price = 200;
+                    case 2 -> price = 180;
+                    case 3 -> price = 110;
+                    case 4 -> price = 90;
+                    default -> System.out.println("Invalid dish");
+                }
+            }
+
+            case 2 -> {
+                System.out.println("1.Idli\n2.Dosa\n3.Pongal\n4.Poori\n5.Upma\n6.Parota");
+                int dish = sc.nextInt();
+
+                switch (dish) {
+                    case 1 -> price = 10;
+                    case 2 -> price = 40;
+                    case 3 -> price = 30;
+                    case 4 -> price = 20;
+                    case 5 -> price = 15;
+                    case 6 -> price = 25;
+                    default -> System.out.println("Invalid dish");
+                }
+            }
+
+            case 3 -> {
+                System.out.println("1.Chicken 65\n2.Tandoori Chicken\n3.Fish Fry\n4.Mutton Curry\n5.Egg Curry");
+                int dish = sc.nextInt();
+
+                switch (dish) {
+                    case 1 -> price = 120;
+                    case 2 -> price = 300;
+                    case 3 -> price = 250;
+                    case 4 -> price = 170;
+                    case 5 -> price = 100;
+                    default -> System.out.println("Invalid dish");
+                }
+            }
+
+            case 4 -> {
+                System.out.println("1.Veg Meals\n2.Non-Veg Meals\n3.Chicken Curry\n4.Paneer Butter Masala");
+                int dish = sc.nextInt();
+
+                switch (dish) {
+                    case 1 -> price = 120;
+                    case 2 -> price = 170;
+                    case 3 -> price = 190;
+                    case 4 -> price = 160;
+                    default -> System.out.println("Invalid dish");
+                }
+            }
+
+            case 5 -> {
+                System.out.println("1.Pizza\n2.Burger\n3.Sandwich\n4.French Fries\n5.Pasta");
+                int dish = sc.nextInt();
+
+                switch (dish) {
+                    case 1 -> price = 650;
+                    case 2 -> price = 450;
+                    case 3 -> price = 250;
+                    case 4 -> price = 220;
+                    case 5 -> price = 260;
+                    default -> System.out.println("Invalid dish");
+                }
+            }
+        }
+
+        System.out.println("Enter Quantity:");
+        int qty = sc.nextInt();
+
+        double bill = price * qty;
+        System.out.println("Total bill: " + bill);
+
+        System.out.println("1.Accept\n2.Cancel");
+        int order = sc.nextInt();
+
+        if (order == 1) {
+            System.out.println("Enter Phone:");
+            long user_ph = sc.nextLong();
+
+            if (ph == user_ph) {
+                int sys_otp = (int) (Math.random() * 9000) + 1000;
+                System.out.println("OTP: " + sys_otp);
+
+                int user_otp = sc.nextInt();
+
+                if (sys_otp == user_otp) {
+                    System.out.println("Payment Mode\n1.Gpay\n2.PhonePe");
+                    int pay = sc.nextInt();
+
+                    System.out.println("Enter amount:");
+                    double amt = sc.nextDouble();
+
+                    if (amt == bill) {
+                        System.out.println("Order Placed Successfully!");
+                    } else {
+                        System.out.println("Invalid Amount");
+                    }
+                } else {
+                    System.out.println("Wrong OTP");
+                }
+            } else {
+                System.out.println("Verification Failed");
+            }
+        } else {
+            System.out.println("Order Cancelled");
+        }
+    }
+}
